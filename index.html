@@ -160,7 +160,7 @@
       <div class="prod">
         <div class="prod-player">
           <div class="player img-reveal" style="background: #23382C">
-            <video controls playsinline preload="none" width="1080" height="1920" poster="assets/video/poster-01.jpg" aria-label="Conocé Wyndham."><source src="assets/video/01-talking-head.mp4" type="video/mp4"></video>
+            <video controls controlslist="nofullscreen nodownload noremoteplayback" disablepictureinpicture disableremoteplayback playsinline webkit-playsinline preload="none" width="1080" height="1920" poster="assets/video/poster-01.jpg" aria-label="Conocé Wyndham."><source src="assets/video/01-talking-head.mp4" type="video/mp4"></video>
           </div>
           <p class="eyebrow" style="margin: 16px 0 0; font-size: 10px; color: #3B443D; text-align: center">Talking Head · 9:16 · 0:42</p>
         </div>
@@ -190,7 +190,7 @@
       <div class="prod rev">
         <div class="prod-player">
           <div class="player img-reveal" style="background: #202521">
-            <video controls playsinline preload="none" width="1080" height="1920" poster="assets/video/poster-02.jpg" aria-label="La esencia de Wyndham."><source src="assets/video/02-brand-film.mp4" type="video/mp4"></video>
+            <video controls controlslist="nofullscreen nodownload noremoteplayback" disablepictureinpicture disableremoteplayback playsinline webkit-playsinline preload="none" width="1080" height="1920" poster="assets/video/poster-02.jpg" aria-label="La esencia de Wyndham."><source src="assets/video/02-brand-film.mp4" type="video/mp4"></video>
           </div>
           <p class="eyebrow" style="margin: 16px 0 0; font-size: 10px; color: #A8B29C; text-align: center">Brand Film · 9:16 · 0:32</p>
         </div>
@@ -220,7 +220,7 @@
       <div class="prod">
         <div class="prod-player">
           <div class="player img-reveal" style="background: #23382C">
-            <video controls playsinline preload="none" width="1080" height="1920" poster="assets/video/poster-03.jpg" aria-label="Navidad en Wyndham."><source src="assets/video/03-campana-navidad.mp4" type="video/mp4"></video>
+            <video controls controlslist="nofullscreen nodownload noremoteplayback" disablepictureinpicture disableremoteplayback playsinline webkit-playsinline preload="none" width="1080" height="1920" poster="assets/video/poster-03.jpg" aria-label="Navidad en Wyndham."><source src="assets/video/03-campana-navidad.mp4" type="video/mp4"></video>
           </div>
           <p class="eyebrow" style="margin: 16px 0 0; font-size: 10px; color: #3B443D; text-align: center">Seasonal Campaign · 9:16 · 0:31</p>
         </div>
@@ -346,6 +346,25 @@
 document.addEventListener('play', function (e) {
   document.querySelectorAll('video').forEach(function (v) { if (v !== e.target && !v.paused) v.pause(); });
 }, true);
+
+/* Los videos se ven solo dentro de la propuesta: sin pantalla completa. */
+(function () {
+  function salir() {
+    var fs = document.fullscreenElement || document.webkitFullscreenElement;
+    if (fs && fs.tagName === 'VIDEO') {
+      (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    }
+  }
+  document.addEventListener('fullscreenchange', salir);
+  document.addEventListener('webkitfullscreenchange', salir);
+  document.querySelectorAll('video').forEach(function (v) {
+    v.addEventListener('dblclick', function (e) { e.preventDefault(); });
+    /* iPhone / iPad (Safari): vuelve al reproductor integrado. */
+    v.addEventListener('webkitbeginfullscreen', function () {
+      setTimeout(function () { if (v.webkitDisplayingFullscreen) v.webkitExitFullscreen(); }, 0);
+    });
+  });
+})();
 </script>
 </body>
 </html>
